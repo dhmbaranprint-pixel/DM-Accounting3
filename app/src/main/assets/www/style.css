@@ -231,3 +231,141 @@ table.resizable th{position:relative}
 .icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:7px 10px;font-size:17px}
 .user-chip{display:flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:3px 7px;border-radius:10px;white-space:nowrap}.user-chip:hover{background:var(--bg)}
 .avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dcece4;color:#176b57;font-weight:700;overflow:hidden}.avatar img,.user-avatar img,.image-preview img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* =========================================
+   DM Accounting - Sidebar Mobile Fix
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    .app-shell {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto 1fr !important;
+        grid-template-areas:
+            "head"
+            "main" !important;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .app-shell .app-topbar {
+        grid-area: head;
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 80;
+    }
+
+    .app-shell .app-main {
+        grid-area: main;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .app-shell .app-drawer {
+        position: fixed !important;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(82vw, 290px);
+        height: 100dvh;
+        max-width: 290px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        z-index: 1000;
+        background: var(--side, #fff);
+        transform: translateX(105%);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            transform .25s ease,
+            visibility .25s ease;
+        box-shadow: -8px 0 25px rgba(0,0,0,.15);
+    }
+
+    .app-shell.drawer-open .app-drawer {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .app-shell .drawer-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(0,0,0,.45);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .25s ease;
+    }
+
+    .app-shell.drawer-open .drawer-scrim {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .app-shell .drawer-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 1001;
+        width: 40px;
+        height: 40px;
+        font-size: 28px;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .app-shell .nav {
+        display: grid;
+        width: 100%;
+    }
+
+    .app-shell .nav-entry {
+        width: 100%;
+        text-align: right;
+    }
+
+    .app-shell.drawer-open .fab-wrap {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* دسکتاپ: سایدبار ثابت باقی بماند */
+@media (min-width: 761px) {
+
+    .app-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        grid-template-rows: 72px minmax(0, 1fr);
+        grid-template-areas:
+            "side head"
+            "side main";
+    }
+
+    .app-shell .app-drawer {
+        position: relative;
+        grid-area: side;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+        height: auto;
+        width: auto;
+        box-shadow: none;
+    }
+
+    .app-shell .drawer-scrim {
+        display: none;
+    }
+
+    .app-shell .drawer-close,
+    .app-shell .topbar-menu {
+        display: none;
+    }
+}
