@@ -279,6 +279,40 @@ document.addEventListener('pointerup',()=>{if(resizeState){resizeState=null;setT
 document.addEventListener('click',e=>{let th=e.target.closest('th');if(!th)return;if(skipNextSort){skipNextSort=false;return;}let table=th.closest('table');if(!table)return;let idx=[...th.parentElement.children].indexOf(th),tbody=table.tBodies[0];if(!tbody)return;let dir=th.dataset.sortDir==='asc'?'desc':'asc';[...th.parentElement.children].forEach(x=>x.removeAttribute('data-sort-dir'));th.dataset.sortDir=dir;let rows=[...tbody.rows];rows.sort((a,b)=>{let x=a.cells[idx]?.innerText.trim()||'',y=b.cells[idx]?.innerText.trim()||'',nx=n(x),ny=n(y);let cmp=(nx||ny)?nx-ny:x.localeCompare(y,'fa');return dir==='asc'?cmp:-cmp});rows.forEach(r=>tbody.appendChild(r))});
 document.addEventListener('input',async e=>{if(e.target.id==='searchDocs'||e.target.id==='docsDate'||e.target.id==='docsAmount'){let q=($('#searchDocs')?.value||'').toLowerCase(),dt=$('#docsDate')?.value||'',am=$('#docsAmount')?.value||'',st=$('#docsStatus')?.value||'',drafts=page==='drafts';let rows=(await all('docs')).filter(x=>drafts?['draft','converted','expired'].includes(x.status):['issued','void'].includes(x.status)).filter(x=>(!q||[x.number,x.company,x.customerCompany,x.customerName,x.customerPhone].some(v=>String(v||'').toLowerCase().includes(q)))&&(!dt||String(x.date||'').includes(dt))&&(!am||String(total(x)).includes(money(am)))&&(!st||x.status===st));$('#docsTable').innerHTML=tableDocs(rows)}});
 document.addEventListener('change',async e=>{if(e.target.id==='receiptKindFilter')await refreshReceiptsTable();if(['statementFrom','statementTo','statementType'].includes(e.target.id)){let from=$('#statementFrom')?.value||'',to=$('#statementTo')?.value||'',kind=$('#statementType')?.value||'all';document.querySelectorAll('.modalbox tbody tr[data-date]').forEach(r=>{let d=r.dataset.date,k=r.dataset.kind;r.hidden=(from&&d<from)||(to&&d>to)||(kind!=='all'&&k!==kind)})}if(e.target.id==='paymentMethod'){$('#paymentBankWrap').style.display=e.target.value==='واریز'?'grid':'none'}if(e.target.id==='docsStatus'){$('#searchDocs').dispatchEvent(new Event('input',{bubbles:true}))}});
+
+document.addEventListener('focusin', e => {
+    const t = e.target;
+
+    if (!(t instanceof HTMLInputElement)) return;
+
+    // شماره تلفن و اطلاعات تماس
+    if (t.matches(
+        '[name="phone"], #bizPhone, [name="card"], [name="sheba"], [name="account"]'
+    )) {
+        t.setAttribute('inputmode', 'tel');
+        t.setAttribute('autocomplete', 'tel');
+        return;
+    }
+
+    // مبالغ و مقادیر عددی
+    if (t.matches(
+        '.money-input, [data-field="price"], [data-field="amount"], ' +
+        '[name="amount"], [name="discount"], [name="paid"], ' +
+        '[name="opening"], #docsAmount, #receiptExactAmount, ' +
+        '#taxRate, #backupCount, #stampWidth, #stampHeight, ' +
+        '#signatureWidth, #signatureHeight, [name="validityDays"]'
+    )) {
+        t.setAttribute('inputmode', 'numeric');
+        t.setAttribute('pattern', '[0-9۰-۹٠-٩]*');
+        return;
+    }
+
+    // تعداد کالا و خدمات
+    if (t.matches('[data-field="qty"]')) {
+        t.setAttribute('inputmode', 'decimal');
+    }
+});
+
 init().catch(e=>{console.error(e);$('#app').innerHTML=`<div class="loading">خطا در راه‌اندازی: ${esc(e.message)}</div>`});
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){let back=$('#modal .modalback');if(back){if(back.dataset.startup==='1'){e.preventDefault();return}e.preventDefault();closeModal();}else if(document.querySelector('.side.mobile-open'))document.querySelector('.side').classList.remove('mobile-open')}});
