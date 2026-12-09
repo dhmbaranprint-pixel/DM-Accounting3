@@ -1,3 +1,140 @@
+/* =====================================
+   DM Accounting - Mobile Sidebar Fix
+   ===================================== */
+
+.app-shell {
+    position: relative;
+    min-height: 100vh;
+}
+
+/* لایه تاریک پشت منو */
+.app-shell .drawer-scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+/* خود منوی کناری */
+.app-shell .app-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(82vw, 300px);
+    max-width: 300px;
+    height: 100dvh;
+    overflow-y: auto;
+    z-index: 100;
+    background: var(--side, #fff);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s ease;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.12);
+}
+
+/* حالت باز بودن منو */
+.app-shell.drawer-open .app-drawer {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.app-shell.drawer-open .drawer-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* دکمه بستن منو */
+.app-shell .drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    font-size: 28px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    z-index: 110;
+}
+
+/* منوی موبایل */
+@media (max-width: 760px) {
+    .app-shell {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .app-shell .app-topbar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        min-height: 60px;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+    }
+
+    .app-shell .app-main {
+        width: 100%;
+        min-width: 0;
+        flex: 1;
+        padding: 12px;
+    }
+
+    .app-shell .app-drawer {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .app-shell .nav {
+        display: grid;
+        width: 100%;
+    }
+
+    .app-shell .nav-entry {
+        width: 100%;
+        text-align: right;
+    }
+
+    .app-shell .fab-wrap {
+        z-index: 70;
+    }
+
+    .app-shell.drawer-open .fab-wrap {
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* دسکتاپ */
+@media (min-width: 761px) {
+    .app-shell .app-drawer {
+        position: relative;
+        transform: none;
+        visibility: visible;
+        width: auto;
+        height: auto;
+        box-shadow: none;
+    }
+
+    .app-shell .drawer-scrim {
+        display: none;
+    }
+
+    .app-shell .drawer-close,
+    .app-shell .topbar-menu {
+        display: none;
+    }
+}
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f3f6f5;--panel:#fff;--ink:#1e2b27;--muted:#718079;--line:#e1e9e5;--green:#176b57;--green2:#e5f2ed;--red:#b74343;--amber:#9b6b19;--shadow:0 8px 28px #173d3010}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr;grid-template-rows:68px 1fr;grid-template-areas:'side head' 'side main'}.side{grid-area:side;background:#153f35;color:#eaf4f0;padding:20px 14px}.brand{font-size:19px;font-weight:800;padding:5px 12px 25px}.brand small{display:block;font-size:11px;color:#a8c7bc;font-weight:400}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#d6e8e1;text-align:right;padding:11px 13px;border-radius:10px}.nav button.active,.nav button:hover{background:#ffffff1a;color:white}.head{grid-area:head;background:var(--panel);border-bottom:1px solid var(--line);d
 /* نسخه یکپارچه آزمایشی */
