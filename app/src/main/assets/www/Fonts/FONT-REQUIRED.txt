@@ -1,0 +1,8 @@
+فونت مورد نیاز برنامه: Vazirmatn-Regular.ttf
+
+این فایل باید از بسته رسمی Vazirmatn نسخه 33.003 در مسیر fonts/ttf برداشته شود و با همین نام در همین پوشه قرار گیرد.
+مسیر نهایی: app/src/main/assets/www/Fonts/Vazirmatn-Regular.ttf
+مجوز فونت: SIL Open Font License 1.1 (OFL).
+منبع رسمی: https://github.com/rastikerdar/vazirmatn/releases/tag/v33.003
+
+این بسته راهنمای محل قرارگیری را دارد، اما خود فایل باینری فونت در این محیط قابل دریافت نبود؛ آن را به‌عنوان فایل فونت جعلی یا خالی جایگزین نکرده‌ایم.
